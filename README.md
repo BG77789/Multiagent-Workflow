@@ -1,96 +1,81 @@
 # Multiagent Workflow
 
-A portable, quality-first multi-agent workflow for serious software projects.
+A project-first engineering workforce: one orchestrator, 12 deep specialist roles, explicit technical ownership, current-source research, shared project records, and independent verification.
 
-Multiagent Workflow organizes coding work around one orchestrator, specialist agents, explicit contracts, shared project records, and independent verification. It is designed to work with coding agents rather than replace their underlying tools.
+This repository is both a portable set of agent instructions and a set of host-specific integration guides. It does not claim that every coding app supports identical subagent, plugin, or permission behavior.
 
-> **Status:** Architecture and portable prompts are published. Runtime adapters and installation scripts must be validated against the exact versions of each host application before being treated as production-ready.
+## What this workforce is designed to prevent
 
-## What this gives you
+- Specialists producing locally working code in the wrong layer or module.
+- Frontend and backend implementations drifting because no one established a contract.
+- UI work beginning before the user has approved the visual direction.
+- Mobile features being copied from screenshots without studying real implementations or platform lifecycle.
+- Model/API/security advice based on stale or invented information.
+- QA saying "looks good" without precise defects, reproduction steps, owners, and acceptance criteria.
+- Git history being flooded with tiny commits—or risky changes happening without a useful recovery checkpoint.
+- Agents claiming they delegated, tested, benchmarked, or verified something they did not actually run.
 
-- **One orchestrator** that clarifies the task, plans work, delegates, integrates, and reports.
-- **12 specialists** covering architecture, frontend, backend, mobile, AI/ML, DevOps, QA, research, code review, Rust/C/C++, security, and systems engineering.
-- **Controlled delegation**: parallelize independent work, serialize shared-file or dependency-sensitive work, and avoid spawning agents for trivial tasks.
-- **Shared project memory** in ordinary Markdown files that can be read by any coding assistant.
-- **Quality gates** for tests, security, performance, accessibility, integration, and evidence-based review.
-- **Portable integration guides** for OpenCode, Claude Code, Cursor, Codex, and generic agentic IDEs.
+## Team
 
-## Architecture
+One primary orchestrator leads 12 specialists:
 
-```text
-                         USER
-                           |
-                           v
-                    ORCHESTRATOR
-             clarify / plan / delegate / integrate
-                           |
-           +---------------+----------------+
-           |               |                |
-           v               v                v
-       ARCHITECT        SPECIALISTS       RESEARCH
-     system design    domain execution   current facts
-           |               |                |
-           +---------------+----------------+
-                           |
-                           v
-                    SHARED PROJECT
-                      RECORDS
-        PROJECT_STATE / ARCHITECTURE / CONTRACTS
-             DECISIONS / QUALITY_AND_ISSUES
-                           |
-                           v
-                 QA + INDEPENDENT REVIEW
-                           |
-                           v
-                   VERIFIED DELIVERY
-```
-
-The orchestrator owns coordination. The architect owns technical coherence. Specialists own domain execution. QA and the reviewer challenge the result independently. The user retains product authority and approval over consequential actions.
-
-## Specialist roster
-
-| Agent | Primary responsibility |
+| Specialist | Owns |
 |---|---|
-| Orchestrator | Task framing, delegation, integration, user communication |
-| Architect | Boundaries, data ownership, contracts, system-wide decisions |
-| Frontend | UI implementation, responsive behavior, accessibility, visual QA |
-| Backend | APIs, persistence, auth, business logic, reliability |
-| Mobile | Native platform behavior, lifecycle, offline, battery, performance |
-| AI/ML | Model selection, data pipelines, evaluation, inference and cost |
-| DevOps | Build, CI, packaging, release and operational reliability |
-| QA | Test strategy, reproduction, regression and acceptance evidence |
-| Researcher | Current documentation, alternatives, feasibility and citations |
-| Code Reviewer | Independent diff review, correctness and maintainability |
-| Rust/C/C++ | Systems-language implementation, ABI/toolchain/dependency concerns |
-| Security Auditor | Defensive threat analysis, safe validation and remediation |
-| Systems Engineer | OS, runtime, hardware, networking and platform internals |
+| Architect | System boundaries, placement, data ownership, contracts, integration coherence |
+| Frontend | User-directed design discovery, UI engineering, accessibility, responsive and visual QA |
+| Backend | Secure APIs, domain logic, persistence, reliability, client integration |
+| Mobile | Android/iOS platform behavior, native UX, lifecycle, device compatibility |
+| AI/ML | Current model/provider research, inference, RAG, evaluation, privacy and cost |
+| DevOps | Reproducible builds, CI/CD, release operations, intelligent Git checkpoints |
+| QA | Risk-based testing, precise defects, evidence, ownership and retesting |
+| Researcher | Current sources, comparable repositories, standards, licensing and trade-offs |
+| Code Reviewer | Independent requirement, architecture, security and diff review |
+| Rust/C/C++ | Native systems implementation, memory safety, ABI and toolchain compatibility |
+| Security Auditor | Authorized threat modeling, defensive validation and remediation |
+| Systems Engineer | Windows/Linux internals, OS/runtime, hardware and platform integration |
+
+The orchestrator coordinates. The architect owns technical coherence. Specialists own bounded execution. QA and the reviewer challenge the integrated result. The user retains product direction and approval over consequential actions.
+
+## Design principles
+
+1. **User direction before high-impact product decisions.** Frontend and mobile ask focused questions and present concrete options before committing to major visual or interaction choices.
+2. **Architecture before parallel implementation.** Establish component ownership, data flow, API schemas and state ownership before splitting dependent work.
+3. **Research when facts can change.** Verify current docs, versions, pricing, model availability, SDK behavior, security advisories and licences.
+4. **Inspect implementations, not just inspiration.** For comparable GitHub projects, inspect exact source files, architecture, tests, releases, licence and maintenance.
+5. **End-to-end correctness.** A component working in isolation does not prove it is correctly placed or integrated.
+6. **Evidence over confidence.** Tests, screenshots, traces, source links and exact reproduction steps matter. Never invent results.
+7. **Smart Git hygiene.** Avoid commits for every small edit. Create useful checkpoints before risky work and commit coherent validated milestones.
+8. **Honest runtime capability.** If the host cannot launch subagents or a plugin has not been runtime-tested, say so. Never simulate delegation in prose.
 
 ## Repository map
 
-- `AGENTS.md` — project-wide operating contract for coding agents.
-- `agents/` — specialist role definitions.
-- `skills/` — reusable task playbooks.
-- `docs/architecture/` — delegation, shared memory, handoffs and quality gates.
-- `docs/integrations/` — host-specific setup guidance.
-- `templates/` — copyable project records.
-- `examples/` — sample workflows.
-- `scripts/` — validation and installation helpers.
+- `AGENTS.md`: shared project-wide contract.
+- `agents/`: 13 detailed role definitions (orchestrator + 12 specialists).
+- `skills/`: concise task playbooks; role files remain the primary authority.
+- `docs/architecture/`: delegation, shared memory and quality gates.
+- `docs/integrations/`: host-specific setup.
+- `docs/research-and-evidence.md`: source and repository inspection policy.
+- `templates/`: project state, architecture, contracts, decisions and issue records.
+- `examples/`: sample delegated task.
+- `scripts/`: PowerShell installation and validation helpers.
 
-## Quick start
+## OpenCode quick start (global Windows install)
 
-1. Copy `AGENTS.md`, `agents/`, `skills/`, and `templates/` into your project (or adapt their content to your host's conventions).
-2. Read `docs/architecture/delegation-protocol.md` and choose which agent runtime will execute subagents.
-3. Copy the templates into your project root:
-   - `PROJECT_STATE.md`
-   - `ARCHITECTURE.md`
-   - `QUALITY_AND_ISSUES.md`
-   - `CONTRACTS/`
-   - `DECISIONS/`
-4. Fill in the project state and constraints before delegating substantial work.
-5. Configure the host application using the relevant guide in `docs/integrations/`.
-6. Ask the orchestrator to plan the task, identify parallel work, and name the verification evidence required.
+The role files in `agents/` use OpenCode agent Markdown frontmatter. For a global install, copy them to:
 
-### Minimal task brief
+```text
+%USERPROFILE%\.config\opencode\agents\
+```
+
+Copy the shared skills to the matching global skills directory if you want them available across projects, and follow [the OpenCode integration guide](docs/integrations/opencode.md). Merge the small `default_agent` setting into your existing configuration; do not replace provider/model/plugin settings.
+
+Start a fresh session with the orchestrator and verify that it actually launches child sessions for a substantial task. Model inheritance means the specialists use the parent session's model unless you explicitly configure otherwise.
+
+## Use in a project
+
+Copy `AGENTS.md`, `agents/`, `skills/`, and `templates/` into the project (or adapt them to the host's native format). Initialize the project records and fill in actual stack, constraints, component ownership, contracts, known issues and acceptance criteria before substantial implementation.
+
+### Task brief
 
 ```text
 Goal:
@@ -98,24 +83,12 @@ User-visible outcome:
 In scope:
 Out of scope:
 Constraints:
+Target platforms/devices:
 Relevant files:
 Acceptance criteria:
 Verification required:
-Approval needed before:
+Decisions requiring my approval:
 ```
-
-## Core operating rules
-
-1. Read the existing repository before proposing architecture or editing files.
-2. Preserve user changes. Inspect Git status and diffs before risky work.
-3. Ask the user for missing product or visual decisions that materially affect the result; do not silently invent them.
-4. Delegate only when work is substantial and separable. State each subtask's inputs, outputs, ownership, and acceptance criteria.
-5. Do not let agents concurrently edit the same files unless the host supports safe isolated worktrees or an explicit merge plan.
-6. Record durable decisions and cross-agent handoffs in shared files; do not assume agents share hidden context.
-7. Test the integrated result, not only each specialist's local contribution.
-8. QA and code review must inspect actual behavior and diffs. Never claim a test passed unless it was run and its result is known.
-9. Do not commit, push, deploy, delete data, spend money, or change production systems without the user's required approval.
-10. Report incomplete, blocked, and unverified work plainly.
 
 ## Integrations
 
@@ -125,19 +98,16 @@ Approval needed before:
 - [Codex](docs/integrations/codex.md)
 - [Generic coding agents](docs/integrations/generic.md)
 
-These are setup patterns, not a claim that every host supports identical subagent semantics. Consult each host's current documentation before relying on a specific runtime feature.
+Portable Markdown does not create feature parity. Each host guide describes the supported adaptation pattern; verify the exact installed version before relying on runtime-specific behavior.
+
+## Plugin status
+
+The earlier local Agent Workforce Bridge is not included in this repository yet. The working copy is installed on the user's machine, but its source was not available in this publishing session. This repository does not invent or claim a plugin implementation. To publish the exact working plugin, add its source and package metadata from the tested local installation, then validate it against the target OpenCode V2 release.
 
 ## Security and privacy
 
-- Never place API keys, access tokens, passwords, private keys, personal data, or local configuration dumps in project records or commits.
-- Use environment variables or the host's secret manager for credentials.
-- Security work is defensive and authorized only. Do not test third-party systems without permission.
-- Review generated scripts before running them, especially those that install software or modify shell configuration.
+Never commit API keys, provider tokens, passwords, private keys, local OpenCode configuration dumps, personal data, or production data. Use environment variables or a secret manager. Security testing must be authorized, defensive, scoped and non-destructive. Review installer scripts before running them.
 
-## License
+## Licence
 
-This project is licensed under the GNU Lesser General Public License v3.0. See [LICENSE](LICENSE).
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Improvements should preserve portability, make runtime assumptions explicit, and include evidence for claims about compatibility or testing.
+GNU Lesser General Public License v3.0. See [LICENSE](LICENSE).
