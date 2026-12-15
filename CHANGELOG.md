@@ -1,13 +1,14 @@
 # Changelog
 
-## Unreleased — workforce depth and engineering coordination
+## Unreleased — verification-first workflow
 
-- Replaced short role summaries with detailed operating specifications for the orchestrator and all 12 specialists.
-- Added user-directed frontend design discovery, design-token/specification requirements and actual viewport validation.
-- Expanded backend ownership around secure data/API design, cross-client contracts, migrations, reliability and measured performance.
-- Expanded architect authority over technical placement, data ownership, cross-agent conflicts and end-to-end data flow.
-- Added mobile repository-level implementation research, lifecycle/platform validation and device evidence requirements.
-- Added current-source research policy and explicit GitHub repository inspection criteria.
-- Added precise QA defect reporting with evidence, severity, owner and acceptance criteria.
-- Added risk-based Git checkpoint rules rather than committing every small change.
-- Clarified that the previously working local Agent Workforce Bridge source is not yet included; no unverified plugin implementation is claimed.
+- Reframed the project as a verification-first, token-efficient engineering workforce.
+- Added MCA task contracts, preconditions, postconditions, invariants, state-transition constraints and scoped certificates.
+- Added AURA adversarial testing for property-based, fuzz, mutation, state-machine, differential/metamorphic and isolated fault-injection testing.
+- Added blind investigation and regression-learning requirements.
+- Added Verification Engineer and Adversarial Tester roles.
+- Added JSON Schemas and templates for task contracts, bug reports and verification certificates.
+- Added deterministic-first, bounded-context and progressive-verification token policy.
+- Clarified that the optional OpenCode bridge is project memory/read-only Git context only, not an executable verifier or adversarial test engine.
+- Expanded structural validation for new roles, documents and schema JSON syntax.
+- Preserved the UI and open-source reference catalogue.

@@ -2,56 +2,53 @@
 
 Repository: https://github.com/BG77789/Multiagent-Workflow
 
-This is an execution procedure, not a request to write an installation tutorial. When a user supplies this repository as a setup task, install the compatible workforce into the current project by default, activate it using the host's native mechanisms, and verify the result.
+This is an execution procedure, not a request to write an installation tutorial. When a user supplies this repository as a setup task, install compatible workforce files into the current project by default, activate supported host features and verify the result.
 
-## Execute in this order
+## 1. Detect and inspect
 
-### 1. Detect and inspect
-- Identify the current CLI/IDE and exact version.
-- Confirm the current project root and whether the user requested project-local or global installation. Default to project-local.
-- Inspect Git status, existing instruction files, agent/subagent locations, skill locations, configuration, and project records.
-- Read the root `README.md`, `AGENTS.md`, this bootstrap, and the matching `docs/integrations/<host>.md`.
-- Inspect any installer script before executing it.
+- Identify current CLI/IDE and exact version.
+- Confirm project root and whether user requested project-local or global installation. Default to project-local.
+- Inspect Git status, existing instruction files, agent/skill locations, config and project records.
+- Read README.md, AGENTS.md, this bootstrap and matching host integration guide.
+- Inspect installer scripts before executing them.
 
-### 2. Fetch and install
-- Clone or otherwise fetch this repository into a temporary/source location. Do not clone over the target project.
-- Install `AGENTS.md`, `agents/`, `skills/`, `templates/`, and relevant architecture guidance in the host's supported project-local locations.
-- Adapt formats only as required by current host documentation. Preserve the original role intent and all existing user instructions.
+## 2. Fetch and install
+
+- Fetch repository into a temporary/source location; do not clone over the target project.
+- Install AGENTS.md, agents/, skills/, templates/, schemas/ and relevant docs/architecture guidance in host-supported project-local locations.
+- Adapt formats only as required by current host documentation. Preserve original role intent and existing user instructions.
 - If a destination exists, merge non-conflicting content. If a safe merge cannot be performed, stop and ask before replacing it. Do not use force flags as a shortcut.
-- Use native subagents where available. Otherwise retain specialist prompts and run the workflow sequentially.
+- Use native subagents where available. Otherwise retain specialist prompts and run sequentially.
 
-### 3. Configure the host
-- Follow the host-specific integration guide and current official documentation for the detected version.
-- OpenCode only: the Agent Workforce Bridge is optional and OpenCode V2-specific. Install it only if compatible. Back up the existing config, merge the plugin path and orchestrator default only where appropriate, preserve all providers/models/credentials/MCP/unrelated plugins, and restart/reload the host if required.
-- For Codex, Claude Code, Cursor, and other hosts, use native project instructions/subagents/skills. Never copy OpenCode plugin files or config into another host.
+## 3. Configure host
+
+- Follow host-specific guidance and current official docs for the detected version.
+- OpenCode only: Agent Workforce Bridge is optional and OpenCode V2-specific. Install only if compatible. Back up existing config; merge only required plugin/default-agent settings. Preserve providers, models, credentials, MCP and unrelated plugins.
+- Codex, Claude Code, Cursor and other hosts: use native supported instructions/subagents/skills. Never copy OpenCode plugin/config into another host.
 - Do not invent config keys or assume a feature exists because a role file mentions it.
 
-### 4. Initialize project context
-- Use templates as starting points for project state, architecture, contracts, decisions, and quality/issue records.
-- Inspect the actual codebase and fill only verified facts. Mark unknowns explicitly.
-- Preserve existing records and user-authored decisions. Do not fabricate stack details, architecture, tests, or decisions.
+## 4. Initialize project context
 
-### 5. Validate and activate
-- On Windows, run `scripts/validate.ps1` against the source checkout; on other platforms perform equivalent required-file checks.
-- Confirm that the host discovers the orchestrator and installed specialist roles/skills.
-- Start or reload a fresh host session if required.
-- Run a read-only smoke test: ask the orchestrator to delegate bounded analysis to at least two relevant specialists and synthesize the findings.
-- Verify actual child sessions/subagent traces in the host. If no child sessions launched, report that and use a sequential fallback.
-- Do not start unrelated implementation work; this task is installation and verification.
+Use templates for project state, architecture, contracts, decisions, quality, bug reports and verification certificates. Fill only verified facts. Mark unknowns explicitly. Preserve existing records and decisions. Never fabricate stack details, tests or decisions.
 
-### 6. Report
-Give a concise result containing:
-- Host and version; project-local/global scope.
-- Installed paths and files added/merged.
-- Config changes and backup paths (never disclose secrets).
-- Validation commands and observed results.
-- Whether real subagent execution was observed.
-- Plugin status and compatibility evidence, if applicable.
-- Remaining limitations or actions requiring user approval.
+## 5. Validate and activate
+
+- On Windows, run scripts/validate.ps1 against source checkout; on other platforms perform equivalent required-file and JSON checks.
+- Confirm host discovers orchestrator and specialist roles/skills.
+- Reload host if required.
+- Run a read-only delegation smoke test and inspect actual child-session traces.
+- Verify that MCA task contracts and evidence templates are discoverable.
+- Do not run mutation/fuzz campaigns during installation. Installation validation is not an application test.
+- If no child sessions launched, report sequential fallback.
+
+## 6. Report
+
+Report host/version, installation scope, paths/files, config changes and backup paths (never secrets), validation commands/results, actual subagent evidence, plugin compatibility evidence and remaining limitations.
 
 ## Non-negotiable safeguards
-- Do not overwrite or delete existing project instructions, configs, or user work without explicit approval and a backup.
-- Do not alter API keys, credentials, provider/model definitions, MCP servers, or unrelated plugins.
-- Do not run destructive commands, deploy, publish, commit, or push as part of installation.
-- Do not claim installation, runtime compatibility, tests, or delegation succeeded without direct evidence.
-- Ask only one focused question if scope or an essential decision cannot be inferred safely.
+
+- Do not overwrite/delete existing instructions, configs or user work without explicit approval and backup.
+- Do not alter API keys, credentials, provider/model definitions, MCP servers or unrelated plugins.
+- Do not run destructive commands, deploy, publish, commit or push as part of installation.
+- Do not claim runtime compatibility, tests, formal proofs or delegation without direct evidence.
+- Ask one focused question only if scope or an essential decision cannot be inferred safely.
