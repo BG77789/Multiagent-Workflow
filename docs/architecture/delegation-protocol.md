@@ -1,29 +1,25 @@
 # Delegation protocol
 
 ## When to delegate
-Delegate when at least one condition is true:
-- Work spans distinct domains with meaningful specialist expertise.
-- Independent research or test design can run while implementation proceeds.
-- Separate modules can be implemented against stable contracts.
-- Independent review is valuable due to risk or scope.
 
-Do not delegate trivial edits, simple factual questions, or work whose dependencies are not yet understood.
+Delegate when distinct expertise, independent review/test design or separable module work justifies context and coordination cost. Do not spawn agents for trivial edits or duplicate investigations.
 
 ## Task packet
-Every delegation includes:
-- Objective and expected user-visible outcome.
-- Relevant project state and source files.
-- In-scope and out-of-scope work.
-- Named owner and files/modules they may change.
-- Interfaces/contracts and dependencies.
-- Acceptance criteria and required tests.
-- Risks, assumptions, and stop conditions.
+
+Include objective/outcome, task-contract ID and invariants, relevant files/decisions, named owner, allowed files, exclusions, interfaces/dependencies, artifacts, acceptance checks, tests, risk and stop conditions. Use templates/TASK_CONTRACT.md for substantial work.
 
 ## Parallelism
-Parallelize independent research, isolated modules, and review/test planning. Serialize architecture decisions, shared contracts, schema migrations, and integration. If multiple agents need the same files, assign one editor or use isolated worktrees with an explicit merge owner.
+
+Parallelize independent research, isolated modules against stable contracts and independent test design. Serialize architecture decisions, shared contracts, overlapping files, migrations and integration. Assign one editor to shared files or use host-supported isolated worktrees with an integration owner.
+
+## Verification roles
+
+Implementer cannot self-approve. QA validates behavior. Adversarial Tester challenges the candidate in isolation. Verification Engineer checks contracts/evidence. Code Reviewer examines integrated diff. Actual independence depends on host capabilities.
 
 ## Handoff
-A handoff states: completed work, changed files, decisions, test commands/results, unresolved issues, and next dependency. Write durable findings to project records.
+
+Return result, files changed, decisions, commands/results, candidate revision, evidence, defects/risks, unresolved questions and next dependency. Keep handoffs concise and link full artifacts.
 
 ## Runtime honesty
-Before delegation, check whether the host can launch subagents and whether the current model/tool permissions permit it. If unavailable, explain that execution will be sequential. Never fabricate agent identities, tool calls, or parallel work.
+
+Detect subagent/worktree capabilities. If unavailable, disclose and work sequentially. Never fabricate child sessions, parallel activity or tool results.

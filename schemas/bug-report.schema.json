@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/BG77789/Multiagent-Workflow/schemas/bug-report.schema.json",
+  "title": "Multiagent Workflow Bug Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bug_id", "status", "severity", "candidate_revision", "expected", "actual", "reproduction"],
+  "properties": {
+    "bug_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["suspected", "reproduced", "confirmed", "fixed", "regression-guarded", "unable-to-reproduce"]},
+    "severity": {"enum": ["critical", "high", "medium", "low"]},
+    "candidate_revision": {"type": "string"},
+    "environment": {"type": "string"},
+    "tool_versions": {"type": "object", "additionalProperties": {"type": "string"}},
+    "seed": {"type": ["string", "null"]},
+    "requirement_or_invariant": {"type": "string"},
+    "expected": {"type": "string", "minLength": 1},
+    "actual": {"type": "string", "minLength": 1},
+    "reproduction": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "minimized_input": {"type": "string"},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "root_cause": {"type": "string"},
+    "root_cause_is_hypothesis": {"type": "boolean"},
+    "impact": {"type": "string"},
+    "owner": {"type": "string"},
+    "fix_acceptance_criteria": {"type": "array", "items": {"type": "string"}},
+    "regression_test": {"type": "string"},
+    "retest_result": {"type": "string"}
+  }
+}
