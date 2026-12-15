@@ -1,128 +1,133 @@
 # Multiagent Workflow
 
-A project-first engineering workforce: one orchestrator, 12 deep specialist roles, explicit technical ownership, current-source research, shared project records, and independent verification.
+A project-first engineering workforce for serious software development: one orchestrator, 12 specialist agents, explicit ownership, architecture-first delegation, current-source research, shared project memory, and independent quality checks.
 
-This repository is both a portable set of agent instructions and a set of host-specific integration guides. It does not claim that every coding app supports identical subagent, plugin, or permission behavior.
+It is designed to help coding agents plan, research, build, integrate, test, and review software without pretending that every CLI supports the same agent features.
 
-## What this workforce is designed to prevent
+## Quick start — install it with one prompt
 
-- Specialists producing locally working code in the wrong layer or module.
-- Frontend and backend implementations drifting because no one established a contract.
-- UI work beginning before the user has approved the visual direction.
-- Mobile features being copied from screenshots without studying real implementations or platform lifecycle.
-- Model/API/security advice based on stale or invented information.
-- QA saying "looks good" without precise defects, reproduction steps, owners, and acceptance criteria.
-- Git history being flooded with tiny commits—or risky changes happening without a useful recovery checkpoint.
-- Agents claiming they delegated, tested, benchmarked, or verified something they did not actually run.
+**Pick your coding CLI, open it in the project where you want the workforce installed, and paste the matching prompt.** The agent will fetch this repository, inspect your environment, install the compatible files, configure the host safely, initialize project context, and verify whether delegation actually works.
 
-## Team
+> Default scope is the **current project**. If you want a global installation across projects, say so in the prompt before running it.
 
-One primary orchestrator leads 12 specialists:
+### OpenCode CLI
 
-| Specialist | Owns |
+Open an OpenCode session in your target project and paste:
+
+```text
+Install and activate https://github.com/BG77789/Multiagent-Workflow for this project. Follow docs/AGENT_BOOTSTRAP.md. Detect my OpenCode version, install the orchestrator and all compatible specialist agents and skills, and install the Agent Workforce Bridge only if it is compatible with this exact OpenCode V2 runtime. Back up and merge config changes; never replace my opencode.json or change providers, models, credentials, MCP servers, or unrelated plugins. Initialize project memory, restart/reload if needed, then run a read-only delegation smoke test and show evidence from actual child sessions. Execute the installation; don't just explain it. Report anything that cannot be verified.
+```
+
+### Codex CLI
+
+Open Codex in your target project and paste:
+
+```text
+Set up the Multiagent Workflow from https://github.com/BG77789/Multiagent-Workflow in this project. Read docs/AGENT_BOOTSTRAP.md and docs/integrations/codex.md. Install the portable project instructions, adapt specialist roles and skills to the Codex capabilities available in this installed version, and preserve my existing AGENTS.md and configuration by merging rather than overwriting. Initialize project context and verify which subagent/delegation features are genuinely available. Run a read-only delegation smoke test if supported; otherwise configure an honest sequential fallback. Make the changes directly and report exact files, validation results, and limitations.
+```
+
+### Claude Code CLI
+
+Open Claude Code in your target project and paste:
+
+```text
+Install the Multiagent Workflow from https://github.com/BG77789/Multiagent-Workflow into this project. Follow docs/AGENT_BOOTSTRAP.md and docs/integrations/claude-code.md. Convert the orchestrator and 12 specialist roles into Claude Code's currently supported project subagents and skills, and integrate the shared instructions without replacing my existing CLAUDE.md or project rules. Preserve existing work and permissions. Initialize project context, verify the subagents are discoverable, then run a read-only delegation smoke test and show evidence of actual subagent runs. Perform the setup rather than returning a tutorial; report unsupported features honestly.
+```
+
+### Cursor
+
+Open Cursor Agent in your target project and paste:
+
+```text
+Set up https://github.com/BG77789/Multiagent-Workflow in this project. Read docs/AGENT_BOOTSTRAP.md and docs/integrations/cursor.md. Detect the installed Cursor capabilities and install/adapt the shared project rules, specialist roles, and skills using supported native formats. Preserve existing Cursor rules and project instructions; merge safely and do not replace settings. Initialize project context and test real delegation if this version supports it. If native subagents are unavailable, provide a transparent sequential workflow. Make the safe changes directly and report what was verified.
+```
+
+### Any other coding agent / IDE
+
+Open the agent in the target project and paste:
+
+```text
+Install and activate the Multiagent Workflow from https://github.com/BG77789/Multiagent-Workflow. Read docs/AGENT_BOOTSTRAP.md and docs/integrations/generic.md. Detect your host and version, use its native project-instruction, subagent, and skill formats, and install the compatible parts into this project. Preserve existing files and settings. Initialize project context, run validation, and prove real delegation if supported. Do the setup directly; do not merely summarize the repository. Clearly report any unsupported capability.
+```
+
+**What the one-shot setup does:** fetches the workforce, detects the host/version, installs compatible roles and skills, preserves existing instructions/config, initializes project records, checks discoverability, and performs a read-only delegation test. It does not silently overwrite files, alter credentials/providers, deploy, or push commits. If a host cannot run true subagents, the setup must say so and use a sequential fallback.
+
+---
+
+## The workforce
+
+One orchestrator coordinates 12 specialists:
+
+| Specialist | Responsibility |
 |---|---|
-| Architect | System boundaries, placement, data ownership, contracts, integration coherence |
-| Frontend | User-directed design discovery, UI engineering, accessibility, responsive and visual QA |
-| Backend | Secure APIs, domain logic, persistence, reliability, client integration |
-| Mobile | Android/iOS platform behavior, native UX, lifecycle, device compatibility |
-| AI/ML | Current model/provider research, inference, RAG, evaluation, privacy and cost |
-| DevOps | Reproducible builds, CI/CD, release operations, intelligent Git checkpoints |
-| QA | Risk-based testing, precise defects, evidence, ownership and retesting |
-| Researcher | Current sources, comparable repositories, standards, licensing and trade-offs |
+| Architect | System boundaries, data ownership, contracts, integration coherence |
+| Frontend | User-directed UI discovery, implementation, accessibility, visual QA |
+| Backend | APIs, domain logic, persistence, reliability, client integration |
+| Mobile | Android/iOS behavior, native UX, lifecycle, device compatibility |
+| AI/ML | Model/provider research, inference, RAG, evaluation, privacy and cost |
+| DevOps | Reproducible builds, CI/CD, releases, useful Git checkpoints |
+| QA | Risk-based testing, reproducible defects, evidence and retesting |
+| Researcher | Current sources, comparable repositories, standards, licences |
 | Code Reviewer | Independent requirement, architecture, security and diff review |
-| Rust/C/C++ | Native systems implementation, memory safety, ABI and toolchain compatibility |
+| Rust/C/C++ | Native systems, memory safety, ABI and toolchain compatibility |
 | Security Auditor | Authorized threat modeling, defensive validation and remediation |
-| Systems Engineer | Windows/Linux internals, OS/runtime, hardware and platform integration |
+| Systems Engineer | OS/runtime internals, hardware and platform integration |
 
-The orchestrator coordinates. The architect owns technical coherence. Specialists own bounded execution. QA and the reviewer challenge the integrated result. The user retains product direction and approval over consequential actions.
+### How the workflow operates
 
-## Design principles
-
-1. **User direction before high-impact product decisions.** Frontend and mobile ask focused questions and present concrete options before committing to major visual or interaction choices.
-2. **Architecture before parallel implementation.** Establish component ownership, data flow, API schemas and state ownership before splitting dependent work.
-3. **Research when facts can change.** Verify current docs, versions, pricing, model availability, SDK behavior, security advisories and licences.
-4. **Inspect implementations, not just inspiration.** For comparable GitHub projects, inspect exact source files, architecture, tests, releases, licence and maintenance.
-5. **End-to-end correctness.** A component working in isolation does not prove it is correctly placed or integrated.
-6. **Evidence over confidence.** Tests, screenshots, traces, source links and exact reproduction steps matter. Never invent results.
-7. **Smart Git hygiene.** Avoid commits for every small edit. Create useful checkpoints before risky work and commit coherent validated milestones.
-8. **Honest runtime capability.** If the host cannot launch subagents or a plugin has not been runtime-tested, say so. Never simulate delegation in prose.
+1. **Understand before changing:** inspect the project, constraints, tests, and existing work.
+2. **Architecture before parallel work:** establish ownership, data flow, interfaces, and acceptance criteria.
+3. **Delegate bounded tasks:** give each specialist a clear scope, inputs, outputs, and verification criteria.
+4. **Research changing facts:** check current documentation, versions, SDKs, model availability, security advisories, and licences.
+5. **Integrate end to end:** verify that components work together in the correct project layers.
+6. **Challenge the result:** QA and code review independently inspect the integrated change.
+7. **Report evidence:** distinguish executed tests from assumptions, and real delegation from sequential fallback.
 
 ## Repository map
 
-- `AGENTS.md`: shared project-wide contract.
-- `agents/`: 13 detailed role definitions (orchestrator + 12 specialists).
-- `skills/`: concise task playbooks; role files remain the primary authority.
-- `docs/architecture/`: delegation, shared memory and quality gates.
-- `docs/integrations/`: host-specific setup.
-- `plugins/agent-workforce-bridge/`: optional OpenCode V2 project-memory plugin.
-- `docs/research-and-evidence.md`: source and repository inspection policy.
-- `templates/`: project state, architecture, contracts, decisions and issue records.
-- `examples/`: sample delegated task.
-- `scripts/`: PowerShell installation and validation helpers.
+- `AGENTS.md` — shared project-wide agent contract.
+- `agents/` — orchestrator and 12 specialist role definitions.
+- `skills/` — reusable task playbooks.
+- `docs/architecture/` — delegation, shared memory, and quality gates.
+- `docs/integrations/` — host-specific setup guidance.
+- `docs/AGENT_BOOTSTRAP.md` — one-shot installation and verification procedure.
+- `plugins/agent-workforce-bridge/` — optional OpenCode V2 project-memory plugin.
+- `templates/` — project state, architecture, contracts, decisions, and issue records.
+- `scripts/` — PowerShell structure validation and portable file-copy helper.
+- `examples/` — sample delegated task.
 
-## OpenCode quick start (global Windows install)
+## Host support and important limits
 
-The role files in `agents/` use OpenCode agent Markdown frontmatter. For a global install, copy them to:
+The portable core is Markdown. Native subagent formats, permissions, skill discovery, and parallel execution vary by host and version. The OpenCode bridge is OpenCode-specific and must not be installed into other CLIs. No agent prompt can create a feature the host does not expose.
 
-```text
-%USERPROFILE%\.config\opencode\agents\
-```
+The OpenCode bridge is a runtime-loaded TypeScript plugin. The source bundle does not include `package.json` or `tsconfig.json`; OpenCode supplies the `@opencode/plugin` runtime import. Static TypeScript transpilation passed for the repository copy, but runtime compatibility must be verified against the exact installed OpenCode V2 build.
 
-Copy the shared skills to the matching global skills directory if you want them available across projects, and follow [the OpenCode integration guide](docs/integrations/opencode.md). Merge the small `default_agent` setting into your existing configuration; do not replace provider/model/plugin settings.
+## Safety
 
-Start a fresh session with the orchestrator and verify that it actually launches child sessions for a substantial task. Model inheritance means the specialists use the parent session's model unless you explicitly configure otherwise.
+- Preserve existing project instructions and user changes.
+- Back up configuration before editing; merge only required keys.
+- Never modify provider credentials, model catalogues, API keys, MCP settings, or unrelated plugins.
+- Do not run destructive replacement, deployment, publishing, or Git push without approval.
+- Never store secrets or personal/customer data in project memory.
+- Do not claim tests, builds, or subagent runs that were not observed.
 
-## Use in a project
+## Debugging and recovery
 
-Copy `AGENTS.md`, `agents/`, `skills/`, and `templates/` into the project (or adapt them to the host's native format). Initialize the project records and fill in actual stack, constraints, component ownership, contracts, known issues and acceptance criteria before substantial implementation.
-
-### Task brief
-
-```text
-Goal:
-User-visible outcome:
-In scope:
-Out of scope:
-Constraints:
-Target platforms/devices:
-Relevant files:
-Acceptance criteria:
-Verification required:
-Decisions requiring my approval:
-```
-
-
-## One-shot agent installation
-
-You can give this repository to a coding agent and ask it to install the workforce instead of manually copying files. Start with the [agent bootstrap checklist](docs/AGENT_BOOTSTRAP.md), which tells the agent to detect its host/version, choose the correct install scope, preserve existing configuration, install compatible roles and skills, configure the native integration, and run a real delegation smoke test.
-
-Copy/paste this request into your coding agent:
+If setup does not complete, ask the coding agent to run this diagnostic prompt:
 
 ```text
-Install and activate the Multiagent Workflow from https://github.com/BG77789/Multiagent-Workflow in my current coding environment. Read docs/AGENT_BOOTSTRAP.md and follow it end to end. Detect my actual agent host and version, choose the correct project-local or global scope, preserve my existing configuration and work, install the compatible orchestrator/specialists/skills, and apply only the host-native setup. Then run the read-only delegation smoke test and show evidence that subagents actually ran. Do not just summarize the repo or give me manual instructions—perform the safe installation steps you can. Ask before any destructive overwrite or consequential change, and clearly report anything the host cannot support.
+Debug the Multiagent Workflow installation without reinstalling or overwriting anything. Read docs/AGENT_BOOTSTRAP.md and the integration guide for this host. Inspect the current host/version, project root, installed agent and skill paths, config syntax, plugin/runtime logs where applicable, and Git working-tree status. Identify the first failing step and its exact evidence. Check whether the orchestrator and specialists are discoverable, whether delegation permissions are present, and whether child sessions really launch. Do not change providers, models, credentials, MCP settings, unrelated plugins, or existing instructions. Propose the smallest reversible fix, explain its impact, and ask before applying any change that replaces existing content. After an approved fix, rerun only the failed validation and report the result.
 ```
 
-This is an agent-executed setup workflow, not a universal one-click installer: each host has different native agent, skill, permission and delegation capabilities. The agent must verify the installed host rather than pretending every feature works everywhere.
+### Common checks
 
-## Integrations
-
-- [OpenCode](docs/integrations/opencode.md)
-- [Claude Code](docs/integrations/claude-code.md)
-- [Cursor](docs/integrations/cursor.md)
-- [Codex](docs/integrations/codex.md)
-- [Generic coding agents](docs/integrations/generic.md)
-
-Portable Markdown does not create feature parity. Each host guide describes the supported adaptation pattern; verify the exact installed version before relying on runtime-specific behavior.
-
-## OpenCode Agent Workforce Bridge
-
-The repository includes the source for the optional OpenCode V2 Agent Workforce Bridge at [`plugins/agent-workforce-bridge/`](plugins/agent-workforce-bridge/). It injects a bounded snapshot of project-local `.workforce` records and provides four coordination tools plus a read-only Git snapshot. It does not edit application source, stage or commit changes, push, or deploy.
-
-The plugin is shipped as a runtime-loaded TypeScript entry point. The original working bundle does not contain a `package.json` or `tsconfig.json`; OpenCode supplies the `@opencode/plugin` runtime import. No standalone package-manager or build setup is specified by the original bundle. See the [plugin README](plugins/agent-workforce-bridge/README.md) and [OpenCode integration guide](docs/integrations/opencode.md). Runtime compatibility must still be checked against the exact installed OpenCode V2 build.
-
-## Security and privacy
-
-Never commit API keys, provider tokens, passwords, private keys, local OpenCode configuration dumps, personal data, or production data. Use environment variables or a secret manager. Security testing must be authorized, defensive, scoped and non-destructive. Review installer scripts before running them.
+1. **Agent not found:** confirm the host's expected directory and filename/frontmatter format; restart or reload the CLI after installation.
+2. **Orchestrator runs but does not delegate:** inspect subagent availability, permissions, and actual child-session/tool traces. A role prompt alone does not grant runtime permissions.
+3. **Existing instructions changed:** stop; restore from the install-time backup or Git, then merge the workforce contract manually. Do not rerun with force.
+4. **OpenCode plugin fails to load:** confirm OpenCode V2 compatibility, plugin path, runtime logs, and whether the plugin is enabled in the existing config. Do not add a standalone npm build unless the installed runtime's official docs require it.
+5. **Provider/model disappeared:** check JSON/JSONC validity and config merge history. Do not replace the config or paste credentials into logs.
+6. **Validation fails:** run `scripts/validate.ps1` from the repository on Windows, or check the required files listed inside it on other platforms. Fix missing/corrupt files rather than suppressing the check.
+7. **No parallel agents supported:** use the documented sequential workflow and report that parallel delegation is unavailable in this host/version.
 
 ## Licence
 
