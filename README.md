@@ -10,6 +10,8 @@ Multiagent Workflow coordinates specialist agents to research, plan, implement, 
 
 This is an engineering process, not a promise of zero defects, a theorem prover or an always-running service. Formal guarantees apply only to explicitly specified properties and trusted verification tools. The optional OpenCode bridge currently provides project memory and read-only Git snapshots; it is not the MCA/AURA execution engine.
 
+**`main` is the canonical, unified version of this project.** It contains the MCA/AURA multi-agent workflow and the UI, interaction, motion, and open-source application reference library. Agents should use this repository's `main` branch as their starting point—not depend on separate feature or reference branches.
+
 ## Quick start
 
 Open your coding agent in the target project and use the matching prompt. Project-local installation is the default.
@@ -104,9 +106,16 @@ Significant changes receive a verification record tied to an exact commit/artifa
 
 Passed, failed, blocked, skipped, not-run and inconclusive are distinct states. Missing evidence is not a pass. See [quality gates](docs/architecture/quality-gates.md), [certificate template](templates/VERIFICATION_CERTIFICATE.md) and [bug report template](templates/BUG_REPORT.md).
 
-## Research and reference library
+## UI & open-source reference library
 
-The Researcher prefers official documentation, standards, release notes, security advisories, maintained source repositories and tests. The UI/open-source catalogue is a discovery aid, not proof of quality or permission to copy. See [research and evidence](docs/research-and-evidence.md) and [reference sources](docs/REFERENCE_SOURCES.md).
+The repository includes a dedicated catalogue for UI components, interaction patterns, motion, visual effects, icons, 3D references, and complete open-source applications.
+
+- **[Open the UI and open-source reference catalogue](docs/REFERENCE_SOURCES.md)** — the central index of all supplied design and app references.
+- **[Research and evidence policy](docs/research-and-evidence.md)** — source quality, evidence standards, and research practices.
+
+When a task involves interface design or implementation, agents should consult `docs/REFERENCE_SOURCES.md`, choose sources relevant to the actual framework/platform, inspect the original implementation, and check accessibility, performance, dependencies, and licensing before reuse. For non-UI work, consult the catalogue only when it is relevant.
+
+These links are discovery starting points—not approved dependencies or blanket permission to copy code, assets, models, or designs. Verify the exact source and licence before reuse.
 
 ## Repository map
 
