@@ -91,6 +91,19 @@ Verification required:
 Decisions requiring my approval:
 ```
 
+
+## One-shot agent installation
+
+You can give this repository to a coding agent and ask it to install the workforce instead of manually copying files. Start with the [agent bootstrap checklist](docs/AGENT_BOOTSTRAP.md), which tells the agent to detect its host/version, choose the correct install scope, preserve existing configuration, install compatible roles and skills, configure the native integration, and run a real delegation smoke test.
+
+Copy/paste this request into your coding agent:
+
+```text
+Install and activate the Multiagent Workflow from https://github.com/BG77789/Multiagent-Workflow in my current coding environment. Read docs/AGENT_BOOTSTRAP.md and follow it end to end. Detect my actual agent host and version, choose the correct project-local or global scope, preserve my existing configuration and work, install the compatible orchestrator/specialists/skills, and apply only the host-native setup. Then run the read-only delegation smoke test and show evidence that subagents actually ran. Do not just summarize the repo or give me manual instructions—perform the safe installation steps you can. Ask before any destructive overwrite or consequential change, and clearly report anything the host cannot support.
+```
+
+This is an agent-executed setup workflow, not a universal one-click installer: each host has different native agent, skill, permission and delegation capabilities. The agent must verify the installed host rather than pretending every feature works everywhere.
+
 ## Integrations
 
 - [OpenCode](docs/integrations/opencode.md)

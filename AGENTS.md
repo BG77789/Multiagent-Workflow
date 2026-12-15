@@ -30,3 +30,7 @@ You are operating inside a multi-agent software workflow. Follow this contract b
 
 ## Completion report
 Report: delivered changes, files touched, tests actually run and results, known limitations, unresolved issues, and approvals still needed.
+
+## When this repository is supplied as a workforce installer
+
+If the user gives you the Multiagent Workflow repository URL as a setup/installation task, do not stop at summarizing its contents. Read `docs/AGENT_BOOTSTRAP.md` and execute its inspect → install → host configuration → initialize → verify workflow. Detect the actual host and version, choose project-local or global scope based on the user's request, preserve existing files/configuration, and prove real subagent execution through host activity. Do not assume cross-host plugin compatibility or claim delegation without evidence.
