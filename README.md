@@ -54,6 +54,7 @@ The orchestrator coordinates. The architect owns technical coherence. Specialist
 - `skills/`: concise task playbooks; role files remain the primary authority.
 - `docs/architecture/`: delegation, shared memory and quality gates.
 - `docs/integrations/`: host-specific setup.
+- `plugins/agent-workforce-bridge/`: optional OpenCode V2 project-memory plugin.
 - `docs/research-and-evidence.md`: source and repository inspection policy.
 - `templates/`: project state, architecture, contracts, decisions and issue records.
 - `examples/`: sample delegated task.
@@ -100,9 +101,11 @@ Decisions requiring my approval:
 
 Portable Markdown does not create feature parity. Each host guide describes the supported adaptation pattern; verify the exact installed version before relying on runtime-specific behavior.
 
-## Plugin status
+## OpenCode Agent Workforce Bridge
 
-The earlier local Agent Workforce Bridge is not included in this repository yet. The working copy is installed on the user's machine, but its source was not available in this publishing session. This repository does not invent or claim a plugin implementation. To publish the exact working plugin, add its source and package metadata from the tested local installation, then validate it against the target OpenCode V2 release.
+The repository includes the source for the optional OpenCode V2 Agent Workforce Bridge at [`plugins/agent-workforce-bridge/`](plugins/agent-workforce-bridge/). It injects a bounded snapshot of project-local `.workforce` records and provides four coordination tools plus a read-only Git snapshot. It does not edit application source, stage or commit changes, push, or deploy.
+
+The plugin is shipped as a runtime-loaded TypeScript entry point. The original working bundle does not contain a `package.json` or `tsconfig.json`; OpenCode supplies the `@opencode/plugin` runtime import. No standalone package-manager or build setup is specified by the original bundle. See the [plugin README](plugins/agent-workforce-bridge/README.md) and [OpenCode integration guide](docs/integrations/opencode.md). Runtime compatibility must still be checked against the exact installed OpenCode V2 build.
 
 ## Security and privacy
 

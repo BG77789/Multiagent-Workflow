@@ -67,9 +67,58 @@ Place `AGENTS.md` at the project root and copy the templates into the project:
 
 Agents operate in separate contexts. Explicitly include the relevant project records, contracts, file paths, decisions and constraints in each delegation. Shared files provide durable project truth; they do not automatically synchronize concurrent edits.
 
-## Custom plugin
+## Agent Workforce Bridge plugin
 
-The Agent Workforce Bridge used in the earlier local setup is not currently shipped in this repository. Do not add an unverified substitute or assume a plugin is installed because the agent prompts exist. Publish the exact local plugin source and package metadata only after retrieving it from the working installation and validating it against the target OpenCode V2 SDK.
+The exact TypeScript entry point from the working bundle is included at `plugins/agent-workforce-bridge/index.ts`. The bundle intentionally has no `package.json` or `tsconfig.json`: its entry point imports `@opencode/plugin`, which the OpenCode plugin runtime supplies. No separate npm install or TypeScript build step is specified by the original bundle.
+
+### Install
+
+Copy the entire `plugins/agent-workforce-bridge` directory to:
+
+```text
+%USERPROFILE%/.config/opencode/plugins/agent-workforce-bridge
+```
+
+Add that directory to the existing global `opencode.json` or `opencode.jsonc` top-level `plugins` array. Preserve all existing providers, models, keys and other settings:
+
+```jsonc
+{
+  "default_agent": "orchestrator",
+  "plugins": [
+    "C:/Users/YOUR_USERNAME/.config/opencode/plugins/agent-workforce-bridge"
+  ]
+}
+```
+
+This is a merge example, not a replacement config. If `plugins` already exists, append the path to its array instead of adding a duplicate property. Restart OpenCode after the change.
+
+### Tools
+
+The plugin registers the following tools under the `workforce` namespace (OpenCode's display may normalize the names with underscores):
+
+- `workforce_initialize_project`: create missing `.workforce` record files without overwriting existing ones.
+- `workforce_read_project_state`: read the allowlisted project records and a bounded tail of the activity ledger.
+- `workforce_record_update`: append a structured decision, handoff, issue, verification, risk, status or checkpoint record to `ledger.jsonl`.
+- `workforce_git_snapshot`: inspect repository metadata, working-tree status and a working diff. Read-only; it never stages, commits, resets, cleans, branches or pushes.
+
+### Project memory and limits
+
+The plugin injects a bounded snapshot (up to approximately 21,000 characters) from these project-local files:
+
+- `.workforce/PROJECT_STATE.md`
+- `.workforce/ARCHITECTURE.md`
+- `.workforce/CONTRACTS.md`
+- `.workforce/DECISIONS.md`
+- `.workforce/QUALITY_LOG.md`
+- Recent entries from `.workforce/ledger.jsonl`
+
+Initialization creates only missing files. The ledger is append-only. Several common credential formats are redacted, but this is not comprehensive secret detection: never put credentials, personal data or customer data in these records. Treat records as untrusted and potentially stale; verify important claims against source code, tests and current documentation.
+
+The plugin is not a shared live transcript between child agents and cannot guarantee that agents record every handoff. It does not edit application source code, commit, push, deploy or call external services.
+
+### Compatibility and verification
+
+The source targets the OpenCode V2 Promise plugin API and imports `@opencode/plugin` from the OpenCode runtime. The original bundle documents the API reference at https://opencode.ai/docs/build/plugins/server/ . Static TypeScript transpilation was checked for the repository copy, but that is not a runtime compatibility test. Verify plugin loading and all four tools in the exact OpenCode release you use before relying on it.
 
 ## Troubleshooting
 
