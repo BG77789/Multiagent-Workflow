@@ -39,6 +39,14 @@ Important findings should state the claim, source title/URL, date or release, ap
 
 Research is not a link dump: findings are evaluated against the project's actual stack, devices, users, budget, performance, privacy and security constraints. Weak or irrelevant options should be rejected with reasons.
 
+## Specialized UI and application references
+
+The project also maintains a curated-by-submission catalogue of UI/component, motion, graphics, icon, 3D, and open-source application references in [REFERENCE_SOURCES.md](REFERENCE_SOURCES.md). These are discovery sources for design and implementation research—not replacements for official framework documentation and not automatically approved dependencies.
+
+When a task involves interface design or a platform-specific app, the Researcher should search this catalogue for relevant examples, then inspect the exact component or repository revision. It should verify framework fit, APIs, dependencies, accessibility, performance, maintenance, and licence/asset terms. For open-source apps, inspect the actual source tree, build configuration, tests/CI, release history, privacy behavior, and licence before recommending any reuse.
+
+The catalogue records the seven supplied application repositories and the UI/visual sources supplied by the maintainer. GitHub-reported language/licence metadata is explicitly marked as a point-in-time hint; the current licence files and third-party asset/dependency terms must be checked again before copying or shipping anything. A screenshot, showcase page, README, or repository badge alone is not proof of production readiness.
+
 ## Delegation and coordination
 
 The orchestrator delegates when work spans meaningful domains, independent research or test design can proceed concurrently, isolated modules can use stable contracts, or independent review adds value. It avoids delegation for trivial edits or tasks whose dependencies are not understood.

@@ -193,7 +193,7 @@ The final report distinguishes tests that actually ran from tests that were not 
 
 **Runtime honesty matters:** Markdown role files describe responsibilities; they do not create subagent permissions or parallel execution. The installer checks the host's actual capabilities. If real child sessions cannot be launched, the workflow must disclose that and use a sequential specialist workflow rather than pretending parallel agents ran.
 
-For the deeper rules, see [research and evidence](docs/research-and-evidence.md), [delegation protocol](docs/architecture/delegation-protocol.md), [shared project memory](docs/architecture/shared-memory.md), and [quality gates](docs/architecture/quality-gates.md).
+For the deeper rules, see [research and evidence](docs/research-and-evidence.md), the [UI and open-source app reference library](docs/REFERENCE_SOURCES.md), [delegation protocol](docs/architecture/delegation-protocol.md), [shared project memory](docs/architecture/shared-memory.md), and [quality gates](docs/architecture/quality-gates.md).
 
 ## The workforce
 
