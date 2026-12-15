@@ -54,6 +54,145 @@ Install and activate the Multiagent Workflow from https://github.com/BG77789/Mul
 
 ---
 
+## How it works
+
+Multiagent Workflow is an **on-demand engineering process**. You give the orchestrator an outcome; it inspects the project, decides which expertise is useful, gathers evidence where facts may have changed, delegates bounded work when the host supports it, integrates the results, and checks the finished change.
+
+It is not a background crawler, an always-running swarm, or a guarantee that every task uses all 12 specialists. It uses only the steps that make sense for the task.
+
+### The end-to-end flow
+
+```text
+Your request
+    |
+    v
+Project intake
+    |  inspect files, manifests, versions, tests, Git state and project records
+    v
+Plan + architecture
+    |  define scope, constraints, interfaces and acceptance criteria
+    v
+Research when needed <----> Specialist task planning
+    |                         |
+    |                         v
+    |                    Bounded delegation
+    |                    (parallel only if independent
+    |                     and supported by the host)
+    |                         |
+    +------------+------------+
+                 v
+          Integration
+                 |
+                 v
+       Build / tests / QA
+                 |
+                 v
+       Independent review
+                 |
+                 v
+       Evidence-based report
+```
+
+### 1. How it finds sources
+
+The Researcher does not treat the first search result as truth. It first turns the task into specific questions that need evidence, then selects sources based on the type of claim.
+
+**Source discovery order**
+
+1. Official product, framework, platform documentation and API references.
+2. Standards bodies and protocol specifications.
+3. Official release notes, migration guides and security advisories.
+4. Maintained source repositories, implementation code, tests and CI.
+5. Peer-reviewed papers and benchmark methodology when research claims require them.
+6. Reputable technical analysis when primary sources do not answer the question.
+
+Blogs, videos, forums and social posts can help reveal real-world problems, but are not treated as the only authority for consequential technical claims.
+
+**For a changing technical fact**, the workflow checks the publication/update date, release version, platform and whether the source actually applies to the project's installed stack. For example, a guide for a newer SDK is not automatically evidence that the same API exists in the project's older SDK.
+
+**For GitHub projects**, it looks beyond the README: relevant source files, architecture, dependencies, tests and CI, recent commits/releases, open issues, security advisories, maintenance signals, and the licence. A repository that looks similar is not assumed to solve the same problem. Code is not recommended for reuse until its licence is considered.
+
+**How evidence is reported**
+
+For important findings, the researcher records:
+- The claim and the source URL/title.
+- The source's date or release and the version/platform it covers.
+- What the source demonstrates—and what it does not demonstrate.
+- Confidence, caveats and unresolved questions.
+
+It separates verified facts from inference, opinion, estimates and experiments. It does not invent benchmark results, pricing, API capabilities, compatibility or licence permissions. Findings are then applied to the actual project's constraints instead of being returned as a pile of links.
+
+### 2. How the orchestrator chooses agents
+
+The orchestrator first inspects the real project and reads existing project records. It identifies the outcome, stack, constraints, current changes, tests, risks and unknowns.
+
+It then selects only the specialists relevant to the work. Each assignment gets a bounded task packet containing:
+- Objective and expected outcome.
+- Relevant files and project context.
+- What the specialist may and may not change.
+- Interfaces and dependencies that must be respected.
+- Expected output, acceptance criteria and required tests.
+- Risks, assumptions and stop conditions.
+
+Independent research, isolated module work and test planning can happen in parallel. Shared-file edits, architecture decisions, schema migrations and integration are coordinated or serialized to avoid conflicting changes. Trivial tasks are not sent through an unnecessary agent chain.
+
+### 3. What happens across the specialists
+
+The orchestrator coordinates the work; it does not simply combine unrelated answers.
+
+- **Architect** establishes component boundaries, data ownership and contracts before cross-layer work.
+- **Researcher** verifies current documentation, implementations, compatibility, security and licences.
+- **Domain specialists** work within their assigned areas (frontend, backend, mobile, AI/ML, systems, Rust/C/C++, DevOps and security).
+- **QA** checks acceptance criteria, critical user journeys, regression paths and failure cases.
+- **Code Reviewer** independently examines the integrated changes and challenges assumptions.
+
+Specialists hand back changed files, decisions, commands and test results, unresolved issues and next dependencies. The orchestrator resolves conflicts using project evidence, source documentation, measured behavior and user constraints—not whichever agent sounds most confident.
+
+### 4. Shared project context and memory
+
+The workflow uses explicit, project-local records so that decisions do not depend only on chat history:
+
+| Record | What it keeps |
+|---|---|
+| `PROJECT_STATE.md` | Goals, current status, stack, constraints, blockers and next steps |
+| `ARCHITECTURE.md` | Modules, ownership, boundaries and data flow |
+| `CONTRACTS/` | API, event, schema and interface agreements |
+| `DECISIONS/` | Dated decisions, alternatives and rationale |
+| `QUALITY_AND_ISSUES.md` | Defects, risks, owners, tests and verification state |
+
+The optional OpenCode V2 Agent Workforce Bridge adds a `.workforce/` project store. It can inject a bounded snapshot of allowlisted project records into model requests, initialize missing records without overwriting existing ones, append structured updates to a JSONL ledger, and read a Git status/diff snapshot through OpenCode's VCS API. The Git snapshot is read-only. The bridge does not call external services or modify application source.
+
+The bridge is optional and OpenCode-specific; it is not the shared-memory mechanism for every CLI. Other hosts use their supported project instruction and file mechanisms. Project records can become stale, so agents must verify important facts against the current codebase. Secrets and private/customer data do not belong in project memory.
+
+### 5. Integration and quality gates
+
+After specialist work, the orchestrator checks that interfaces and contracts agree and that the pieces work together—not merely that each isolated task looks complete.
+
+Before delivery, the workflow applies checks proportional to risk:
+- Relevant build, unit, integration, lint and type checks where available.
+- QA against acceptance criteria and important regression paths.
+- Independent review of the actual integrated diff.
+- Defensive security review for security-sensitive changes.
+- Updates to project records and handoffs.
+
+The final report distinguishes tests that actually ran from tests that were not run, and verified behavior from assumptions or untested environments.
+
+### 6. What runs automatically—and what does not
+
+| Capability | How it behaves |
+|---|---|
+| Project inspection | Performed at task intake before substantial changes |
+| Source research | Triggered when facts are current, version-sensitive or consequential |
+| Agent selection | Chosen by the orchestrator for the task; not every agent is used every time |
+| Parallel execution | Only for independent work and only when the host/runtime supports it |
+| Shared project records | Read and updated when useful; the OpenCode bridge is optional |
+| Tests and review | Run according to task risk and available project tooling |
+| Continuous monitoring | Not included; no always-on crawler or background agent is implied |
+
+**Runtime honesty matters:** Markdown role files describe responsibilities; they do not create subagent permissions or parallel execution. The installer checks the host's actual capabilities. If real child sessions cannot be launched, the workflow must disclose that and use a sequential specialist workflow rather than pretending parallel agents ran.
+
+For the deeper rules, see [research and evidence](docs/research-and-evidence.md), [delegation protocol](docs/architecture/delegation-protocol.md), [shared project memory](docs/architecture/shared-memory.md), and [quality gates](docs/architecture/quality-gates.md).
+
 ## The workforce
 
 One orchestrator coordinates 12 specialists:
