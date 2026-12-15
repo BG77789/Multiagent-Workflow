@@ -60,6 +60,8 @@ Multiagent Workflow is an **on-demand engineering process**. You give the orches
 
 It is not a background crawler, an always-running swarm, or a guarantee that every task uses all 12 specialists. It uses only the steps that make sense for the task.
 
+For the full technical walkthrough, see [How it works](docs/HOW_IT_WORKS.md).
+
 ### The end-to-end flow
 
 ```text
