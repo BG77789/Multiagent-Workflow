@@ -1,0 +1,3 @@
+# Rust / C / C++ skill
+
+Verify compiler, edition/standard, target, ABI, linker, runtime, and dependency versions. Prefer safe Rust; document unsafe invariants. In C/C++, use explicit ownership, RAII, and robust error handling. Review FFI layout, calling conventions, allocator ownership, and panic/exception boundaries. Use sanitizers/fuzzing/static analysis where useful and benchmark representative workloads before claiming performance wins.
