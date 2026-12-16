@@ -8,9 +8,13 @@ Official references:
 - https://opencode.ai/docs/permissions/
 - https://opencode.ai/docs/plugins/
 
-## Install agents
+## Install or migrate agents
 
-Copy the 15 Markdown files (one orchestrator and 14 specialists) from agents/ into the OpenCode agents directory documented for the installed release. Preserve filenames/frontmatter. Install skills using the documented skills directory.
+Before copying, inventory both OpenCode global and project-local agent/skill sources and determine the effective IDs. OpenCode precedence can make a project definition shadow a global definition, so duplicate IDs are not an acceptable default.
+
+If a recognizable older Multiagent Workflow is already installed globally, prefer upgrading/adopting that global installation rather than adding the complete roster again at project scope. Reconcile canonical IDs and known legacy aliases, preserve unrelated user agents, and report every collision. A project may still override a role intentionally, but that must be an explicit, documented decision.
+
+Install the 15 Markdown files (one orchestrator and 14 specialists) only into the chosen canonical OpenCode agent scope. Install skills in the matching supported skills scope. OpenCode skill IDs are path-derived and case-sensitive; keep repository skill directory IDs lowercase kebab-case and unique.
 
 ## Preserve configuration
 
@@ -32,7 +36,7 @@ Start a fresh orchestrator session; request read-only work requiring relevant sp
 
 ## Shared context
 
-Use AGENTS.md and project records for state, architecture, contracts, decisions and quality history. Explicitly pass relevant records to child agents; separate contexts do not automatically synchronize concurrent edits.
+Use AGENTS.md and canonical project records under `.workforce/` for state, architecture, contracts, decisions, certificates and quality history. Explicitly pass relevant records to child agents; separate contexts do not automatically synchronize concurrent edits.
 
 ## Agent Workforce Bridge
 
