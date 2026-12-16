@@ -1,6 +1,6 @@
 # One-shot agent installation
 
-Repository: https://github.com/BG77789/Multiagent-Workflow
+Repository: https://github.com/Unemployedzoxy/Multiagent-Workflow
 
 This is an execution procedure, not a request to write an installation tutorial. When a user supplies this repository as a setup task, install compatible workforce files into the current project by default, activate supported host features and verify the result.
 
@@ -12,9 +12,19 @@ This is an execution procedure, not a request to write an installation tutorial.
 - Read README.md, AGENTS.md, this bootstrap and matching host integration guide.
 - Inspect installer scripts before executing them.
 
-## 2. Fetch and install
+## 2. Fetch, detect existing installs, and install/update
 
-- Fetch repository into a temporary/source location; do not clone over the target project.
+Treat setup as idempotent: the same setup prompt must work for a first install and a later update.
+
+- Fetch canonical `main` into a temporary/source location; never clone over the target project.
+- Inspect the target for an existing installation before copying: `.workforce/install-manifest.json`, installed agents/skills, host-native registrations, and older pre-manifest installs.
+- Determine the fetched upstream commit SHA. If the manifest records the same SHA, validate the install instead of reinstalling blindly.
+- If upstream is newer, update workforce-managed files while preserving user-owned configuration and unrelated files. If a managed file has local edits, merge safely or stop and report the conflict; never silently discard them.
+- If an older install has no manifest, inspect/adopt it carefully, preserve modifications, then create a manifest after a successful update.
+- After install/update, write `.workforce/install-manifest.json` containing canonical repository URL, upstream commit SHA, install timestamp, scope, detected host/version, and managed component names. Never store secrets.
+- If GitHub redirects an old repository URL to the same repository, record the canonical URL and continue rather than creating a duplicate installation.
+
+
 - Install AGENTS.md, agents/, skills/, templates/, schemas/ and relevant docs/architecture guidance in host-supported project-local locations.
 - Adapt formats only as required by current host documentation. Preserve original role intent and existing user instructions.
 - If a destination exists, merge non-conflicting content. If a safe merge cannot be performed, stop and ask before replacing it. Do not use force flags as a shortcut.
@@ -42,6 +52,9 @@ Use templates for project state, architecture, contracts, decisions, quality, bu
 - If no child sessions launched, report sequential fallback.
 
 ## 6. Report
+
+State whether the result was a fresh install, already-current validation, or update. Report previous/new upstream commit SHAs when known, locally modified managed files, merge/conflict decisions, and the manifest path.
+
 
 Report host/version, installation scope, paths/files, config changes and backup paths (never secrets), validation commands/results, actual subagent evidence, plugin compatibility evidence and remaining limitations.
 
