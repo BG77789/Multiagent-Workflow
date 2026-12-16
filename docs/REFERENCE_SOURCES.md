@@ -68,6 +68,27 @@ For each candidate app, the Researcher should inspect:
 
 Do not copy an entire application or assume that a repository's top-level licence covers every bundled asset or dependency. Prefer learning from architecture and interaction patterns. If code reuse is proposed, identify the exact files and their applicable licences, check compatibility with the target project's licence, preserve required notices, and ask for approval when the legal or technical implications are unclear.
 
+## Mobile-game references
+
+Use these as implementation/design research starting points, not as templates to clone. For commercial/current-game inspiration, inspect current store/category leaders relevant to the requested audience at task time; do not freeze a trend list into this repository.
+
+| Source | Suggested research use |
+|---|---|
+| [Godot Demo Projects](https://github.com/godotengine/godot-demo-projects) | Maintained examples for 2D/3D gameplay, input, UI, physics and engine patterns; verify the branch against the selected Godot release |
+| [Flame](https://github.com/flame-engine/flame) | Flutter/Dart game-engine architecture, components, input and mobile game patterns |
+| [libGDX](https://github.com/libgdx/libgdx) | Mature cross-platform Java game framework; lifecycle, rendering, input, assets and platform integration |
+| [WordMasterKMP](https://github.com/joreilly/WordMasterKMP) | Kotlin Multiplatform word-game reference; useful for state, shared logic and native UI trade-offs |
+
+For each game reference, inspect the exact revision, licence, release/maintenance state, target platforms, input assumptions, rendering model, asset licences, accessibility implications and performance characteristics. When studying a commercial game, record observations only; do not copy proprietary assets, text, levels, characters, audio or source.
+
+### Game reference workflow
+
+1. Define the audience and one-sentence core loop before searching.
+2. Find 3-5 relevant current products for interaction/pacing and 1-3 open-source/official samples for implementation evidence.
+3. Extract specific principles rather than vague "make it like X" directions.
+4. Produce an original synthesis with a small visual system and a mechanic/content architecture that fits the project.
+5. Re-check current references when a game is updated or a new project begins; popularity and store conventions change.
+
 ## Research priority and evidence boundaries
 
 These references complement—not replace—the existing source hierarchy:
