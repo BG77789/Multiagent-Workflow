@@ -1,11 +1,26 @@
 [CmdletBinding()]
-param([Parameter(Mandatory = $true)][string]$ProjectPath,[switch]$Force)
+param([Parameter(Mandatory = $true)][string]$ProjectPath,[ValidateSet("project","global")][string]$Scope = "project",[switch]$Force)
 $ErrorActionPreference = "Stop"
 $sourceRoot = Split-Path -Parent $PSScriptRoot
 $target = (Resolve-Path -LiteralPath $ProjectPath).Path
 $workforceDir = Join-Path $target ".workforce"
 $manifestPath = Join-Path $workforceDir "install-manifest.json"
 $canonicalRepo = "https://github.com/Unemployedzoxy/Multiagent-Workflow"
+
+if ($Scope -eq "project" -and $env:OPENCODE_CONFIG_DIR) {
+ $globalAgents = Join-Path $env:OPENCODE_CONFIG_DIR "agents"
+ if (Test-Path $globalAgents) {
+  $canonicalAgentNames = @("orchestrator","architect","frontend","backend","mobile","ai-ml","devops","qa","researcher","code-reviewer","rust-c-cpp","security-auditor","systems-engineer","verification-engineer","adversarial-tester")
+  $legacyAliases = @("reviewer","security","systems","rust-cpp")
+  $found = @()
+  foreach ($id in ($canonicalAgentNames + $legacyAliases)) {
+   if (Test-Path (Join-Path $globalAgents ($id + ".md"))) { $found += $id }
+  }
+  if ($found.Count -gt 0) {
+   throw "Existing OpenCode global workforce-like agents detected: $($found -join ', '). Refusing to install a duplicate project roster. Follow docs/AGENT_BOOTSTRAP.md to adopt/upgrade the existing scope or explicitly resolve collisions."
+  }
+ }
+}
 
 $sourceCommit = $null
 try { $sourceCommit = (& git -C $sourceRoot rev-parse HEAD 2>$null).Trim() } catch {}
@@ -45,7 +60,7 @@ $manifest = [ordered]@{
  source_repository = $canonicalRepo
  source_commit = $sourceCommit
  installed_at_utc = (Get-Date).ToUniversalTime().ToString("o")
- scope = "project"
+ scope = $Scope
  installer = "scripts/install.ps1"
  managed_components = $installed
 }
