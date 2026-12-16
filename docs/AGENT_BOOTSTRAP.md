@@ -17,10 +17,13 @@ This is an execution procedure, not a request to write an installation tutorial.
 Treat setup as idempotent: the same setup prompt must work for a first install and a later update.
 
 - Fetch canonical `main` into a temporary/source location; never clone over the target project.
-- Inspect the target for an existing installation before copying: `.workforce/install-manifest.json`, installed agents/skills, host-native registrations, and older pre-manifest installs.
+- Inventory **all relevant scopes before copying**: project-local agents/skills, global host agents/skills, plugins, manifests, and older pre-manifest installs. On OpenCode, duplicate IDs have precedence semantics; do not assume a second copy is harmless.
+- Build an ID collision table for the canonical workforce versus already loaded agents/skills. Classify exact IDs, known aliases/near-duplicates, and unrelated user roles. Never silently create a shadowed/expanded workforce.
 - Determine the fetched upstream commit SHA. If the manifest records the same SHA, validate the install instead of reinstalling blindly.
 - If upstream is newer, update workforce-managed files while preserving user-owned configuration and unrelated files. If a managed file has local edits, merge safely or stop and report the conflict; never silently discard them.
-- If an older install has no manifest, inspect/adopt it carefully, preserve modifications, then create a manifest after a successful update.
+- If an older install has no manifest, inspect/adopt it carefully. When it is recognizably an earlier Multiagent Workflow installation, prefer **upgrading that canonical installation in its existing scope** rather than installing a second full workforce at another scope.
+- For OpenCode, if a global workforce already supplies the canonical roles/skills, do not also install a duplicate project-local roster by default. Keep project-local `.workforce/` for project state/evidence and use the one effective canonical workforce. Ask only when identity/scope cannot be established safely.
+- Reconcile known role aliases (for example reviewer/code-reviewer, security/security-auditor, systems/systems-engineer, rust-cpp/rust-c-cpp) during migration. Do not delete an unrelated user-defined role merely because its name is similar.
 - After install/update, write `.workforce/install-manifest.json` containing canonical repository URL, upstream commit SHA, install timestamp, scope, detected host/version, and managed component names. Never store secrets.
 - If GitHub redirects an old repository URL to the same repository, record the canonical URL and continue rather than creating a duplicate installation.
 
@@ -39,7 +42,7 @@ Treat setup as idempotent: the same setup prompt must work for a first install a
 
 ## 4. Initialize project context
 
-Use templates for project state, architecture, contracts, decisions, quality, bug reports and verification certificates. Fill only verified facts. Mark unknowns explicitly. Preserve existing records and decisions. Never fabricate stack details, tests or decisions.
+Initialize project records at these canonical paths: `.workforce/PROJECT_STATE.md`, `.workforce/ARCHITECTURE.md`, `.workforce/CONTRACTS/`, `.workforce/DECISIONS/`, `.workforce/QUALITY_AND_ISSUES.md`, and `.workforce/certificates/`. Agent instructions must refer to these paths rather than ambiguous project-root files. Fill only verified facts. Mark unknowns explicitly. Preserve existing records and decisions. Never fabricate stack details, tests or decisions.
 
 ## 5. Validate and activate
 
@@ -48,6 +51,8 @@ Use templates for project state, architecture, contracts, decisions, quality, bu
 - Reload host if required.
 - Run a read-only delegation smoke test and inspect actual child-session traces.
 - Verify that MCA task contracts and evidence templates are discoverable.
+- Validate on a case-sensitive path model: canonical directories are exactly `.workforce/CONTRACTS`, `.workforce/DECISIONS`, and `.workforce/certificates`. Do not rely on Windows case-insensitivity.
+- Before activation, verify agent/skill ID collisions again and report the final effective roster.
 - Do not run mutation/fuzz campaigns during installation. Installation validation is not an application test.
 - If no child sessions launched, report sequential fallback.
 

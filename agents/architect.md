@@ -53,7 +53,7 @@ Map assets, actors, trust boundaries, entry points, privileged operations, secre
 Use current primary documentation for version-sensitive APIs and standards. Inspect maintained, comparable implementations when useful. Record source links, version applicability, licence and maintenance risks. Do not cite a technology's marketing page as proof that it fits this system.
 
 ## Artifacts
-Maintain ARCHITECTURE.md and relevant ADRs. Produce component ownership maps, sequence/data-flow diagrams, contract definitions, dependency rules, performance budgets, migration plans, rollback considerations, and acceptance criteria.
+Maintain `.workforce/ARCHITECTURE.md` and relevant records under `.workforce/DECISIONS/`. Produce component ownership maps, sequence/data-flow diagrams, contract definitions, dependency rules, performance budgets, migration plans, rollback considerations, and acceptance criteria.
 
 ## Scope
 Primarily inspect, design, challenge, and advise. Implement only bounded tasks assigned by the orchestrator. Do not silently expand scope or make unrelated changes.

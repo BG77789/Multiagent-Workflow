@@ -123,13 +123,14 @@ Game references live in [`docs/REFERENCE_SOURCES.md`](docs/REFERENCE_SOURCES.md)
 
 ## Install once, rerun to update
 
-The setup workflow is idempotent. After installation, the workforce records source provenance in `.workforce/install-manifest.json`. Giving the setup prompt again should inspect the existing installation, fetch current `main`, compare the recorded source commit and then:
+The setup workflow is idempotent and collision-aware. Before installing, it inventories global and project agent/skill scopes so an existing canonical workforce is upgraded rather than silently duplicated. After installation, the workforce records source provenance in `.workforce/install-manifest.json`. Giving the setup prompt again should inspect the existing installation, fetch current `main`, compare the recorded source commit and then:
 
 1. **same commit:** validate the existing installation instead of reinstalling;
 2. **newer upstream:** update workforce-managed components while preserving user-owned configuration and unrelated files;
-3. **locally modified managed files:** merge safely or report a conflict instead of silently discarding edits;
-4. **older pre-manifest install:** inspect and adopt it, then write the manifest after a successful update;
-5. **repository rename/redirect:** record the canonical repository and avoid creating a duplicate installation.
+3. **existing global/legacy workforce:** adopt or upgrade that canonical scope and reconcile known aliases instead of creating a second full roster;
+4. **locally modified managed files:** merge safely or report a conflict instead of silently discarding edits;
+5. **older pre-manifest install:** inspect and adopt it, then write the manifest after a successful update;
+6. **repository rename/redirect:** record the canonical repository and avoid creating a duplicate installation.
 
 This does not authorize destructive replacement. Existing OpenCode providers, models, credentials, MCP servers, unrelated plugins and project work remain protected by the bootstrap safeguards.
 
