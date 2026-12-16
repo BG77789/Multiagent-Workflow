@@ -7,6 +7,9 @@ Multiagent Workflow coordinates specialist agents to research, plan, implement, 
 - **MCA — Mathematical Correctness Architecture:** explicit task contracts, preconditions, postconditions, invariants, legal state transitions and scoped verification evidence.
 - **AURA — Adaptive Uncertainty & Reliability Assessment:** property-based testing, fuzzing, mutation testing, state-machine exploration, differential/metamorphic testing, safe fault injection and regression learning.
 - **Token-efficient orchestration:** deterministic tools before model calls, bounded context, minimal diffs, targeted delegation and evidence-first handoffs.
+- **Reference-first product & game design:** agents can research current products plus maintained implementation references, extract useful principles, and synthesize an original direction instead of blindly generating template UI.
+- **Mobile-game workflow:** the Mobile specialist now covers core loops, puzzle/content architecture, touch-first UX, broad-age accessibility, progression/economies, ads/IAP boundaries, save systems, performance and store/device constraints.
+- **Update-aware installation:** rerunning the setup prompt detects an existing workforce, compares its recorded upstream commit with current `main`, validates when current, and safely updates when newer rather than installing a duplicate.
 
 This is an engineering process, not a promise of zero defects, a theorem prover or an always-running service. Formal guarantees apply only to explicitly specified properties and trusted verification tools. The optional OpenCode bridge currently provides project memory and read-only Git snapshots; it is not the MCA/AURA execution engine.
 
@@ -88,7 +91,7 @@ One orchestrator coordinates 14 specialists. Not every task needs every speciali
 | Architect | Boundaries, ownership, interfaces and system coherence |
 | Frontend | UI implementation, accessibility and visual validation |
 | Backend | APIs, domain logic, persistence and reliability |
-| Mobile | Android/iOS lifecycle, native UX and device compatibility |
+| Mobile | Android/iOS apps and games: lifecycle, touch UX, game loops, content systems, accessibility, monetization, performance and device compatibility |
 | AI/ML | Models, inference, retrieval, evaluation, privacy and cost |
 | DevOps | Reproducible builds, CI, packaging, release and recovery |
 | QA | Risk-based testing, reproducible defects and regression |
@@ -99,6 +102,36 @@ One orchestrator coordinates 14 specialists. Not every task needs every speciali
 | Systems Engineer | OS/runtime, hardware and platform integration |
 | Verification Engineer | Contracts, invariants, schemas and evidence |
 | Adversarial Tester | Mutation, fuzz, property, state-machine and fault-injection campaigns |
+
+## Mobile game development
+
+The workforce can also act as a reference-driven mobile game team rather than treating a game as an ordinary app with animations. The Mobile specialist works with the Researcher, Frontend, Architect, QA and verification roles to take a game from concept to a testable implementation.
+
+For game tasks it can:
+
+- research current successful games for mechanics, pacing and UX while using maintained open-source/official samples for implementation evidence;
+- synthesize several references into an original visual/mechanical direction instead of cloning one game;
+- reject generic template/"AI slop" output such as arbitrary gradients, inconsistent assets, currency clutter and mechanics added only because they are easy to generate;
+- define the smallest playable core loop before expanding scope;
+- design data-driven level/content schemas so hundreds or thousands of puzzles/stages do not become duplicated code;
+- handle story-puzzle structures where reusable puzzle engines are separated from books, pages, rewards, localization and illustrations;
+- design for touch, readable typography, forgiving input and broad-age accessibility;
+- model soft currency, hints, rewarded ads, interstitial boundaries and purchases without intentionally making the base game frustrating;
+- validate lifecycle, save/resume, interruptions, low-memory behavior, frame pacing, package size and representative device performance.
+
+Game references live in [`docs/REFERENCE_SOURCES.md`](docs/REFERENCE_SOURCES.md). The workflow intentionally does **not** keep a frozen list of "popular games": agents should re-check current products when starting or refreshing a project because store trends change.
+
+## Install once, rerun to update
+
+The setup workflow is idempotent. After installation, the workforce records source provenance in `.workforce/install-manifest.json`. Giving the setup prompt again should inspect the existing installation, fetch current `main`, compare the recorded source commit and then:
+
+1. **same commit:** validate the existing installation instead of reinstalling;
+2. **newer upstream:** update workforce-managed components while preserving user-owned configuration and unrelated files;
+3. **locally modified managed files:** merge safely or report a conflict instead of silently discarding edits;
+4. **older pre-manifest install:** inspect and adopt it, then write the manifest after a successful update;
+5. **repository rename/redirect:** record the canonical repository and avoid creating a duplicate installation.
+
+This does not authorize destructive replacement. Existing OpenCode providers, models, credentials, MCP servers, unrelated plugins and project work remain protected by the bootstrap safeguards.
 
 ## Evidence and acceptance
 
