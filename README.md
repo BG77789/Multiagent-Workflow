@@ -18,27 +18,27 @@ Open your coding agent in the target project and use the matching prompt. Projec
 
 ### OpenCode
 ~~~text
-Install and activate https://github.com/BG77789/Multiagent-Workflow for this project. Follow docs/AGENT_BOOTSTRAP.md and docs/integrations/opencode.md. Detect my exact OpenCode V2 version, install the orchestrator, all compatible specialist agents and skills, and the optional Agent Workforce Bridge only if compatible. Preserve my existing opencode.json, providers, models, credentials, MCP servers and unrelated plugins. Initialize project records, validate MCA/AURA schemas, then run a read-only delegation smoke test and show actual child-session evidence. Do the setup, not just a tutorial, and report unverified capabilities.
+Install or update https://github.com/Unemployedzoxy/Multiagent-Workflow for this project. If an installation already exists, compare its recorded upstream version with current main and update it safely instead of creating a duplicate. Follow docs/AGENT_BOOTSTRAP.md and docs/integrations/opencode.md. Detect my exact OpenCode V2 version, install the orchestrator, all compatible specialist agents and skills, and the optional Agent Workforce Bridge only if compatible. Preserve my existing opencode.json, providers, models, credentials, MCP servers and unrelated plugins. Initialize project records, validate MCA/AURA schemas, then run a read-only delegation smoke test and show actual child-session evidence. Do the setup, not just a tutorial, and report unverified capabilities.
 ~~~
 
 ### Codex
 ~~~text
-Set up https://github.com/BG77789/Multiagent-Workflow in this project. Read docs/AGENT_BOOTSTRAP.md and docs/integrations/codex.md. Adapt the portable orchestrator, specialist roles, contracts and skills to this installed Codex version. Preserve existing instructions and configuration. Initialize project state and verify real delegation if supported; otherwise use the sequential fallback. Validate MCA/AURA schemas and report exact evidence and limitations.
+Set up https://github.com/Unemployedzoxy/Multiagent-Workflow in this project. Read docs/AGENT_BOOTSTRAP.md and docs/integrations/codex.md. Adapt the portable orchestrator, specialist roles, contracts and skills to this installed Codex version. Preserve existing instructions and configuration. Initialize project state and verify real delegation if supported; otherwise use the sequential fallback. Validate MCA/AURA schemas and report exact evidence and limitations.
 ~~~
 
 ### Claude Code
 ~~~text
-Install https://github.com/BG77789/Multiagent-Workflow into this project. Follow docs/AGENT_BOOTSTRAP.md and docs/integrations/claude-code.md. Adapt the orchestrator, specialist roles, MCA/AURA workflow and skills to this Claude Code version. Merge with existing project instructions without overwriting them. Initialize project records, verify available subagents and run a read-only smoke test if supported. Report evidence and unsupported features honestly.
+Install https://github.com/Unemployedzoxy/Multiagent-Workflow into this project. Follow docs/AGENT_BOOTSTRAP.md and docs/integrations/claude-code.md. Adapt the orchestrator, specialist roles, MCA/AURA workflow and skills to this Claude Code version. Merge with existing project instructions without overwriting them. Initialize project records, verify available subagents and run a read-only smoke test if supported. Report evidence and unsupported features honestly.
 ~~~
 
 ### Cursor
 ~~~text
-Set up https://github.com/BG77789/Multiagent-Workflow in this project. Follow docs/AGENT_BOOTSTRAP.md and docs/integrations/cursor.md. Detect this Cursor version's actual rules, agent and skill capabilities. Install compatible instructions and roles, preserving existing rules and settings. Initialize project context, validate MCA/AURA schemas and verify actual delegation if supported. Use a transparent sequential fallback otherwise.
+Set up https://github.com/Unemployedzoxy/Multiagent-Workflow in this project. Follow docs/AGENT_BOOTSTRAP.md and docs/integrations/cursor.md. Detect this Cursor version's actual rules, agent and skill capabilities. Install compatible instructions and roles, preserving existing rules and settings. Initialize project context, validate MCA/AURA schemas and verify actual delegation if supported. Use a transparent sequential fallback otherwise.
 ~~~
 
 ### Any other coding agent
 ~~~text
-Install and activate https://github.com/BG77789/Multiagent-Workflow. Read docs/AGENT_BOOTSTRAP.md and docs/integrations/generic.md. Detect the host and version, install only supported instructions and native agent/skill formats, preserve existing files and settings, initialize project records, validate schemas and prove real delegation if supported. Do not claim unsupported capabilities.
+Install and activate https://github.com/Unemployedzoxy/Multiagent-Workflow. Read docs/AGENT_BOOTSTRAP.md and docs/integrations/generic.md. Detect the host and version, install only supported instructions and native agent/skill formats, preserve existing files and settings, initialize project records, validate schemas and prove real delegation if supported. Do not claim unsupported capabilities.
 ~~~
 
 For global installation, explicitly request it. Never replace existing instructions or configuration just to make installation easier.
