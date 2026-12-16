@@ -19,7 +19,11 @@ Prefer schema validation, compiler/type checks, static analysis, contract tests,
 
 ## Evidence
 
-For each check record ID, requirement, tool/version/configuration, command, candidate digest, result (passed/failed/blocked/skipped/not-run/inconclusive), evidence location/digest and limitations. Cached evidence is reusable only when source, toolchain, configuration and inputs are unchanged.
+For each check record ID, requirement, tool/version/configuration, command, candidate digest, result (passed/failed/blocked/skipped/not-run/inconclusive), evidence location/digest and limitations. Define the candidate digest reproducibly before recording it: use the Git commit SHA when verifying a commit; otherwise use SHA-256 over the exact artifact bytes, or a documented deterministic manifest of sorted relative paths plus per-file SHA-256 values for a file set. Never invent or manually abbreviate a digest.
+
+Evidence lifecycle is append-after-observation: do not cite a certificate or evidence artifact before it exists. A task contract must not retain stale `pending` acceptance results after the corresponding check has completed; update it to the observed state or explicitly mark the check not-run/blocked/inconclusive.
+
+Cached evidence is reusable only when source, toolchain, configuration and inputs are unchanged.
 
 Validate certificates against schemas/verification-certificate.schema.json. A certificate is scoped evidence, not a universal guarantee.
 
